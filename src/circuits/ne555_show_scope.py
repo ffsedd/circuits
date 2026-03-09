@@ -55,7 +55,7 @@ class NE555Simulator(tk.Tk):
 
         # Inputs
         self.entry_r1, self.slider_r1 = self.create_input_slider(frame, "R1 (kΩ):", 0, 1, 100, 10)
-        self.entry_r2, self.slider_r2 = self.create_input_slider(frame, "R2 (kΩ):", 1, 1, 100, 100)
+        self.entry_r2, self.slider_r2 = self.create_input_slider(frame, "R2 (kΩ):", 1, 1, 1000, 100)
         self.entry_c, self.slider_c  = self.create_input_slider(frame, "C (μF):", 2, 0.1, 100, 10)
 
         # Snap checkbox
@@ -206,7 +206,7 @@ class NE555Simulator(tk.Tk):
         self.out = np.zeros_like(self.t_arr)
         charging = True
         t0 = 0
-        v = V_trig
+        v = 0.0
         for i, ti in enumerate(self.t_arr*1e-3):
             if charging:
                 v = self.Vcc - (self.Vcc - v) * np.exp(-(ti - t0)/tau_charge)
